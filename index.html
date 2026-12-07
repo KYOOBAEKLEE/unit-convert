@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>단위 변환기 · 길이 무게 넓이 부피 온도 압력 단위환산 (인치 cm, 파운드 kg, 평, 근, 돈)</title>
+<meta name="description" content="길이·넓이·무게·부피·온도·속도·압력·데이터·열량 단위를 한 번에 환산합니다. 인치↔cm, 파운드↔kg, 화씨↔섭씨, psi↔bar, GB↔GiB와 평·근·돈·되 같은 전통 단위까지 국가기술표준원 기준값으로 계산합니다.">
+<link rel="canonical" href="https://kyoobaeklee.github.io/unit-convert/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="단위 변환기 — 길이·무게·넓이·부피·온도·압력 단위환산">
+<meta property="og:description" content="인치 cm, 파운드 kg, 화씨 섭씨, psi bar, 평·근·돈까지 한 페이지에서 환산합니다.">
+<meta property="og:url" content="https://kyoobaeklee.github.io/unit-convert/">
+<meta property="og:locale" content="ko_KR">
+<style>
+  :root { --c:#1f6feb; --bg:#f6f8fa; --warn:#cf222e; --ok:#1a7f37; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:#1f2328; line-height:1.6; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.4rem; margin:8px 0 4px; }
+  h2 { font-size:1.15rem; margin-top:32px; }
+  h3 { font-size:1rem; margin:16px 0 4px; }
+  .card { background:#fff; border:1px solid #d0d7de; border-radius:12px; padding:16px; margin:16px 0; }
+  label { display:block; font-weight:600; margin:12px 0 4px; }
+  input, select { width:100%; font-size:1.1rem; padding:9px; border:1px solid #d0d7de; border-radius:8px; background:#fff; }
+  .row { display:flex; gap:8px; } .row > div { flex:1; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; }
+  td, th { padding:8px 4px; border-bottom:1px solid #eaeef2; text-align:left; }
+  td:last-child, th:last-child { text-align:right; font-weight:600; }
+  tr.big td { font-size:1.2rem; color:var(--c); }
+  .sub { color:#59636e; font-size:.9rem; }
+  a.next { display:block; background:#fff; border:1px solid var(--c); border-radius:12px; padding:12px 16px; margin:8px 0; color:var(--c); font-weight:600; text-decoration:none; }
+  .src { background:#fff8e1; border:1px solid #f0d58c; border-radius:12px; padding:12px 16px; font-size:.9rem; }
+  footer { color:#59636e; font-size:.85rem; margin:32px 0; }
+</style>
+<style>
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 4px; }
+  .tabs button { font-size:.95rem; padding:7px 11px; border:1px solid #d0d7de; border-radius:999px; background:#fff; color:#1f2328; cursor:pointer; }
+  .tabs button[aria-pressed="true"] { background:var(--c); border-color:var(--c); color:#fff; }
+  .swap { margin-top:10px; width:100%; font-size:1rem; padding:9px; border:1px solid var(--c); border-radius:8px; background:#fff; color:var(--c); cursor:pointer; }
+  .res { font-size:1.35rem; font-weight:700; color:var(--c); margin:14px 0 0; word-break:break-all; }
+  #all td:first-child { word-break:keep-all; }
+  #all td:last-child { word-break:break-all; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9707890119479925" crossorigin="anonymous"></script>
+</head>
+<body>
+<main>
+<h1>단위 변환기 (길이·무게·넓이·부피·온도·압력 단위환산)</h1>
+<p class="sub">숫자와 단위를 고르면 바로 환산합니다. 인치·피트·파운드·갤런 같은 영미 단위는 국제 정의 정확값으로, 평·근·돈·되 같은 전통 단위는 국가기술표준원 환산표 기준으로 계산합니다. 아래 표에서 같은 값을 그 분야의 모든 단위로 한꺼번에 볼 수 있습니다.</p>
+
+<section class="card" aria-label="단위 변환">
+  <div class="tabs" id="tabs" role="group" aria-label="분야 선택"></div>
+  <label for="val">값</label><input id="val" type="number" inputmode="decimal" step="any" value="1">
+  <div class="row">
+    <div><label for="from">이 단위에서</label><select id="from"></select></div>
+    <div><label for="to">이 단위로</label><select id="to"></select></div>
+  </div>
+  <button class="swap" id="swap" type="button">⇅ 단위 서로 바꾸기</button>
+  <p class="res" id="res" aria-live="polite"></p>
+  <table id="all" aria-label="모든 단위로 환산"></table>
+</section>
+
+<article>
+<a class="next" href="/pyeong-calc/">아파트 면적은 따로 → 평수 계산기 (전용·공급면적)</a>
+
+<h2>자주 찾는 단위 환산표</h2>
+<table>
+<tr><th>변환</th><th>값</th></tr>
+<tr><td>1인치</td><td>2.54cm (정확값)</td></tr>
+<tr><td>1피트</td><td>30.48cm</td></tr>
+<tr><td>1야드</td><td>0.9144m</td></tr>
+<tr><td>1마일</td><td>1.609344km</td></tr>
+<tr><td>허리 32인치</td><td>81.28cm</td></tr>
+<tr><td>키 170cm</td><td>약 5.58피트 (5피트 6.9인치)</td></tr>
+<tr><td>1파운드</td><td>0.45359237kg (약 453.6g)</td></tr>
+<tr><td>1온스</td><td>약 28.35g</td></tr>
+<tr><td>1미국 갤런</td><td>3.785411784L</td></tr>
+<tr><td>1미국 액량온스</td><td>약 29.57mL</td></tr>
+<tr><td>1배럴(석유)</td><td>약 158.99L</td></tr>
+<tr><td>화씨 100°F</td><td>섭씨 약 37.78°C</td></tr>
+<tr><td>체온 36.5°C</td><td>97.7°F</td></tr>
+<tr><td>시속 100km</td><td>약 62.14mph</td></tr>
+<tr><td>1노트</td><td>시속 1.852km</td></tr>
+<tr><td>타이어 공기압 32psi</td><td>약 2.21bar = 2.25kgf/㎠</td></tr>
+<tr><td>1기압(atm)</td><td>1013.25hPa = 약 14.7psi = 760mmHg</td></tr>
+<tr><td>1TB 하드디스크</td><td>약 931.32GiB (컴퓨터 표시 "931GB")</td></tr>
+<tr><td>1kWh</td><td>약 860.42kcal</td></tr>
+</table>
+
+<h2>전통 단위(평·근·돈·되) 환산 기준</h2>
+<p>한국에서 아직 일상적으로 쓰는 척관법 단위는 국가기술표준원이 공개한 환산값을 기준으로 합니다. 이 계산기도 그 값을 그대로 씁니다.</p>
+<table>
+<tr><th>단위</th><th>법정단위 환산</th></tr>
+<tr><td>1자(尺)</td><td>10/33m ≈ 30.303cm</td></tr>
+<tr><td>1평(坪)</td><td>400/121㎡ ≈ 3.3058㎡ (사방 6자)</td></tr>
+<tr><td>1정보(町步)</td><td>3,000평 ≈ 9,917㎡</td></tr>
+<tr><td>1돈</td><td>3.75g</td></tr>
+<tr><td>1냥</td><td>10돈 = 37.5g</td></tr>
+<tr><td>1근(斤)</td><td>600g</td></tr>
+<tr><td>1관(貫)</td><td>3.75kg (1,000돈)</td></tr>
+<tr><td>1되</td><td>1.8L</td></tr>
+<tr><td>1말</td><td>10되 = 18L</td></tr>
+</table>
+<p>시장에서 채소·과일 1근을 375g(0.375kg)으로 파는 경우가 있지만, 표준 환산값은 600g입니다. 금 시세의 1돈(3.75g)은 국제 시세의 트로이온스(31.1034768g)와 다르니, 금값을 비교할 때는 1트로이온스 ≈ 8.29돈으로 바꿔 보세요.</p>
+<p>「계량에 관한 법률」은 평·근·돈 같은 비법정단위로 표시한 계량기나 상품을 만들거나 수입하는 것을 금지합니다. 그래서 계약서, 상품 표시, 부동산 광고는 ㎡·g·L 같은 법정단위로 적어야 하고, 전통 단위는 참고용으로만 덧붙일 수 있습니다.</p>
+
+<h2>온도 변환 공식</h2>
+<p>섭씨를 화씨로 바꿀 때는 °F = °C × 9/5 + 32, 화씨를 섭씨로 바꿀 때는 °C = (°F − 32) × 5/9입니다. 켈빈은 K = °C + 273.15입니다. 섭씨와 화씨가 같아지는 온도는 −40도 하나뿐입니다. 미국 오븐 레시피의 350°F는 약 176.7°C, 미국 일기예보의 화씨 90°F는 약 32.2°C입니다.</p>
+
+<h2>데이터 단위: GB와 GiB는 왜 다른가</h2>
+<p>저장장치 제조사는 1GB를 10억 바이트(1000³)로 계산하고, Windows 탐색기 같은 운영체제는 1024³ 바이트를 묶어 "GB"로 표시합니다. 국제 표준(IEC 80000-13)은 1024 단위를 KiB·MiB·GiB·TiB로 따로 부릅니다. 그래서 1TB 외장하드를 연결하면 약 931GB로 보이고, 512GB SSD는 약 476.8GB로 보입니다. 용량이 줄어든 것이 아니라 단위 기준이 다른 것입니다. 인터넷 속도의 100Mbps는 비트 단위라, 8로 나눈 초당 12.5MB(메가바이트)가 실제 내려받기 속도의 상한입니다.</p>
+
+<h2>압력 단위: psi, bar, kgf/㎠</h2>
+<p>자동차 타이어 공기압은 psi(제곱인치당 파운드힘)로 많이 쓰고, 유럽 차는 bar, 국내 정비소와 공구는 kgf/㎠를 함께 씁니다. 1psi는 0.45359237kg × 9.80665m/s² ÷ (0.0254m)² ≈ 6,894.76Pa이고, 1bar는 100,000Pa, 1kgf/㎠는 98,066.5Pa입니다. 그래서 1bar와 1kgf/㎠는 비슷하지만 약 2% 차이가 납니다. 일기예보의 hPa(헥토파스칼)은 100Pa이라 표준 기압은 1013.25hPa입니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<h3>1인치는 정확히 몇 cm인가요?</h3>
+<p>정확히 2.54cm입니다. 1959년 국제 야드·파운드 협정으로 1야드 = 0.9144m, 1인치 = 1/36야드 = 2.54cm로 정해졌습니다. 근삿값이 아니라 정의값입니다.</p>
+<h3>미국 갤런과 영국 갤런은 다른가요?</h3>
+<p>다릅니다. 미국 갤런은 231세제곱인치 = 3.785411784L이고, 영국(임페리얼) 갤런은 4.54609L로 약 20% 큽니다. 미국 자동차 연비(mpg)는 미국 갤런 기준입니다.</p>
+<h3>칼로리(cal)와 킬로칼로리(kcal)는 어떻게 다른가요?</h3>
+<p>식품 포장의 "칼로리"는 대부분 킬로칼로리(kcal)입니다. 1kcal = 1,000cal = 4.184kJ이며, 이 계산기는 열화학 칼로리(1cal = 4.184J) 기준입니다. 하루 필요 열량은 <a href="/bmr-calc/">기초대사량 계산기</a>에서 볼 수 있습니다.</p>
+<h3>계산 결과의 소수점은 어디까지 믿을 수 있나요?</h3>
+<p>이 계산기는 정의값으로 계산한 뒤 유효숫자 10자리로 표시합니다. 정의값이 근삿값인 전통 단위(자·평)는 분수 정의(10/33m, 400/121㎡)를 그대로 써서 어림값 3.3보다 정확합니다. 마하는 15°C 해면 음속 340.3m/s로 잡은 근삿값이라 고도·기온에 따라 달라집니다.</p>
+
+<div class="src">
+<b>기준과 출처</b> (확인일 2026-12-07)<br>
+· 전통 단위·비법정단위 환산: <a href="https://www.kats.go.kr/content.do?cmsid=78">국가기술표준원 법정단위 안내</a><br>
+· 비법정단위 표시 금지: <a href="https://www.law.go.kr/법령/계량에관한법률">계량에 관한 법률 제6조</a><br>
+· 영미 단위 정확값(인치·파운드·갤런·psi 등): <a href="https://www.nist.gov/pml/owm/metric-si/unit-conversion">NIST 단위 변환 안내(SP 811 부록 B)</a><br>
+· 데이터 단위 KiB·MiB·GiB: IEC 80000-13<br>
+· 국제 정의값은 해마다 바뀌지 않습니다. 계산식은 페이지의 unit.js에 그대로 공개되어 있습니다.
+</div>
+
+<h2>다른 계산기</h2>
+<a class="next" href="/pyeong-calc/">평수 계산기 (㎡ ↔ 평, 전용·공급면적)</a>
+<a class="next" href="/percent-calc/">퍼센트 계산기 (증감률·할인율)</a>
+<a class="next" href="/bmi-calc/">BMI·비만도 계산기</a>
+<a class="next" href="/">계산기 모음 전체 보기</a>
+</article>
+
+<!-- tool-nav -->
+<nav aria-label="무료 계산기 전체" style="margin:28px 0 0;padding:14px 16px;border-top:1px solid #d0d7de;font-size:.92rem;line-height:1.9"><b>무료 계산기 전체</b><br><a href="/alba-calc/">주휴수당·알바 월급 계산기</a> · <a href="/salary-calc/">연봉 실수령액 계산기</a> · <a href="/severance-calc/">퇴직금 계산기</a> · <a href="/leave-calc/">연차 계산기</a> · <a href="/savings-calc/">예금·적금 이자 계산기</a> · <a href="/percent-calc/">퍼센트 계산기</a> · <a href="/char-count/">글자수 세기</a> · <a href="/age-calc/">만 나이 계산기</a> · <a href="/brokerage-fee/">중개수수료(복비) 계산기</a> · <a href="/acquisition-tax/">취득세 계산기</a> · <a href="/gift-tax/">증여세 계산기</a> · <a href="/elec-calc/">전기요금 계산기</a> · <a href="/date-calc/">날짜·D-day·영업일 계산기</a> · <a href="/lunar-calc/">음력 양력 변환기</a> · <a href="/loan-calc/">대출 이자 계산기</a> · <a href="/stock-avg/">물타기·평단가 계산기</a> · <a href="/vat-calc/">부가세 계산기</a> · <a href="/discharge-calc/">전역일 계산기</a> · <a href="/bmi-calc/">BMI·비만도 계산기</a> · <a href="/bmr-calc/">기초대사량 계산기</a> · <a href="/ovulation-calc/">배란일·임신 주수 계산기</a> · <a href="/car-tax/">자동차세 계산기</a> · <a href="/yearend-calc/">연말정산 계산기</a> · <a href="/insurance-calc/">4대보험 계산기</a> · <a href="/gpa-calc/">학점 계산기</a> · <a href="/ladder-game/">사다리타기</a> · <a href="/">계산기 모음 홈</a></nav>
+<!-- /tool-nav -->
+<footer>
+  이 변환기는 참고용입니다. 거래·계약·상품 표시에는 법정단위(m, ㎡, kg, L 등)를 사용하고, 정밀 측정이 필요한 업무는 해당 분야 규격을 확인하세요.
+</footer>
+</main>
+<img src="https://hits.sh/kyoobaeklee.github.io/unit-convert.svg" alt="" width="1" height="1" style="position:absolute;left:-9999px">
+<script src="unit.js"></script>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var DEF = { length: ['in', 'cm'], area: ['py', 'm2'], weight: ['lb', 'kg'], volume: ['gal', 'l'], temp: ['f', 'c'], speed: ['kmh', 'mph'], pressure: ['psi', 'bar'], data: ['gb', 'gib'], energy: ['kcal', 'kj'] };
+var cat = DEF[location.hash.slice(1)] ? location.hash.slice(1) : 'length';
+function fmt(x) { if (!isFinite(x)) return '-'; x = tidy(x); return x !== 0 && Math.abs(x) < 1e-6 ? x.toExponential(6).replace(/\.?0+e/, 'e') : x.toLocaleString('ko-KR', { maximumFractionDigits: 10 }); }
+function opts(sel, pick) { sel.innerHTML = UNITS[cat].u.map(function (u) { return '<option value="' + u[0] + '"' + (u[0] === pick ? ' selected' : '') + '>' + u[1] + '</option>'; }).join(''); }
+function setCat(c) {
+  cat = c; opts($('from'), DEF[c][0]); opts($('to'), DEF[c][1]);
+  [].forEach.call($('tabs').children, function (b) { b.setAttribute('aria-pressed', b.dataset.c === c); });
+  render();
+}
+function render() {
+  var raw = $('val').value, v = +raw, f = $('from').value, name = function (id) { return $('from').querySelector('[value="' + id + '"]').textContent; };
+  if (raw === '' || !isFinite(v)) { $('res').textContent = '값을 입력하세요'; $('all').innerHTML = ''; return; }
+  $('res').textContent = fmt(v) + ' ' + name(f) + ' = ' + fmt(convert(cat, v, f, $('to').value)) + ' ' + name($('to').value);
+  $('all').innerHTML = '<tr><th>' + UNITS[cat].name + ' 단위</th><th>' + fmt(v) + ' ' + name(f) + '</th></tr>' + UNITS[cat].u.map(function (u) {
+    return '<tr><td>' + u[1] + '</td><td>' + fmt(convert(cat, v, f, u[0])) + '</td></tr>'; }).join('');
+}
+$('tabs').innerHTML = Object.keys(UNITS).map(function (c) { return '<button type="button" data-c="' + c + '">' + UNITS[c].name + '</button>'; }).join('');
+$('tabs').addEventListener('click', function (e) { var c = e.target.dataset && e.target.dataset.c; if (c) { history.replaceState(null, '', '#' + c); setCat(c); } });
+$('swap').addEventListener('click', function () { var f = $('from').value; $('from').value = $('to').value; $('to').value = f; render(); });
+['val', 'from', 'to'].forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+setCat(cat);
+</script>
+<p style="text-align:center;font-size:.85rem;color:#666;margin:32px 0 16px"><a href="/about.html">사이트 소개·문의</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+</body>
+</html>
